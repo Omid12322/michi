@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffbad7">
+<title>For my tulip 🌷</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#ff8fb8;--pink-d:#e8508a;--pink-l:#ffd9e8;--ink:#c2336e;--yellow:#ffd93d}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:hidden}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+figure{margin:0}
+body{
+  min-height:100vh;min-height:100dvh;color:var(--ink);position:relative;
+  font-family:'Caveat','Segoe Script','Bradley Hand',cursive;
+  background-color:#ffbad7;-webkit-tap-highlight-color:transparent;
+}
+body::before{content:"";position:fixed;top:0;right:0;bottom:0;left:0;z-index:-1;
+  background:
+    radial-gradient(circle at 15% 8%,#ffc9df,transparent 50%),
+    radial-gradient(circle at 88% 85%,#ffb0d0,transparent 55%),
+    linear-gradient(160deg,#ffe6f0,#ffbad7 60%,#ff9cc4)}
+
+/* ---------- sky (stars, planet, moon, petals) ---------- */
+#sky{position:fixed;top:0;right:0;bottom:0;left:0;pointer-events:none;z-index:0;overflow:hidden}
+.star{position:absolute;color:#fff;opacity:.85;animation:tw 3s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.2;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}}
+.moon{position:absolute;top:5%;left:4%;width:58px;height:58px;border-radius:50%;
+  box-shadow:-13px 8px 0 0 #fff4b8;animation:bob 6s ease-in-out infinite}
+.planet{position:absolute;top:9%;right:6%;width:72px;height:72px;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,#fff,#ffc2dc 35%,#ff7fb0 75%);
+  box-shadow:inset -9px -9px 16px rgba(200,40,110,.25);animation:bob 7s ease-in-out infinite reverse}
+.planet::after{content:"";position:absolute;left:-30%;top:36%;width:160%;height:28%;
+  border:4px solid rgba(255,255,255,.75);border-radius:50%;transform:rotate(-18deg)}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.petal{position:absolute;top:-30px;background:linear-gradient(135deg,#ffc2dc,#ff8fb8);
+  border-radius:60% 0 60% 0;opacity:.8;animation:fall linear infinite}
+@keyframes fall{0%{transform:translate(0,-30px) rotate(0)}50%{transform:translate(40px,55vh) rotate(180deg)}100%{transform:translate(-20px,110vh) rotate(360deg)}}
+.sign {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+/* ---------- layout ---------- */
+.stage{position:relative;z-index:2;max-width:1120px;margin:0 auto;padding:44px 16px 190px;
+  display:grid;grid-template-columns:1fr minmax(300px,520px) 1fr;gap:28px;align-items:center}
+.col{display:flex;flex-direction:column;gap:70px}
+
+/* ---------- the note ---------- */
+@media(max-width:860px){
+  .stage{
+    grid-template-columns:1fr 1fr;
+    gap:34px 14px;
+    padding-bottom:210px;
+  }
+
+  .note-wrap{
+    grid-column:1/-1;
+    order:-1;
+    margin:0 10px;
+    padding-bottom:100px;
+  }
+
+  .col{display:contents}
+
+  .polaroid{
+    margin:0 auto!important;
+    width:min(100%,185px);
+  }
+
+  .note{
+    font-size:25px;
+    padding:30px 20px 24px 50px;
+  }
+
+  .note p{font-size:25px}
+  .note h1{font-size:40px}
+
+  .buddy{
+    right:0;
+    bottom:0;
+    width:75px;
+  }
+
+  .bubble{
+    font-size:16px;
+    right:65px;
+    top:0;
+  }
+
+  .moon{
+    width:40px;
+    height:40px;
+    box-shadow:-9px 6px 0 0 #fff4b8;
+  }
+
+  .planet{
+    width:52px;
+    height:52px;
+  }
+}
+.note-wrap{position:relative}
+.note{
+  position:relative;background-color:#fffdf8;border-radius:4px;transform:rotate(-1.2deg);
+  padding:34px 30px 26px 58px;font-size:29px;line-height:34px;
+  background-image:repeating-linear-gradient(transparent 0 33px,#ffc9de 33px 34px);
+  background-position:0 20px;
+  box-shadow:0 2px 0 #fff inset,0 14px 30px rgba(194,51,110,.25),0 2px 6px rgba(194,51,110,.15);
+}
+.note::before{content:"";position:absolute;left:42px;top:0;bottom:0;width:2px;background:#ffadc9}
+.note::after{content:"";position:absolute;top:-14px;left:50%;width:110px;height:28px;
+  background:rgba(255,160,200,.65);transform:translateX(-50%) rotate(-3deg);border-radius:2px}
+.note h1{margin:0 0 8px;font-size:46px;line-height:68px;font-weight:700;color:var(--pink-d)}
+.note p{margin:0 0 34px;font-size:29px;line-height:34px}
+.note p:last-of-type{margin-bottom:0}
+.sign{text-align:right;font-weight:700;color:var(--pink-d);margin-top:34px}
+[data-edit]{white-space:pre-wrap;outline:none}
+
+/* ---------- polaroids ---------- */
+.polaroid{position:relative;width:min(100%,235px);background:#fff;padding:10px 10px 6px;
+  box-shadow:0 10px 22px rgba(194,51,110,.28);transform:rotate(var(--r));transition:transform .35s}
+@media(hover:hover){.polaroid:hover{transform:rotate(0) scale(1.05)}}
+.polaroid::before{content:"";position:absolute;top:-12px;left:50%;width:74px;height:22px;
+  background:rgba(255,180,210,.7);transform:translateX(-50%) rotate(var(--t,-4deg))}
+.frame{position:relative;aspect-ratio:1;overflow:hidden;background:linear-gradient(135deg,#ffd9e8,#ffb3d1)}
+.frame img{width:100%;height:100%;object-fit:cover;display:block}
+@supports not (aspect-ratio:1){.frame{height:0;padding-top:100%}.frame img{position:absolute;top:0;left:0}}
+.frame.empty img{display:none}
+.frame.empty{cursor:pointer}
+.frame.empty::after{content:attr(data-name);position:absolute;top:0;right:0;bottom:0;left:0;display:flex;align-items:center;
+  justify-content:center;text-align:center;padding:10px;font:700 20px 'Gaegu',cursive;color:#fff}
+.cap{font-family:'Gaegu','Caveat',cursive;font-size:21px;line-height:1.1;text-align:center;margin:9px 2px 4px;color:var(--ink)}
+.sticker{position:absolute;font-size:36px;filter:drop-shadow(0 3px 3px rgba(194,51,110,.3));pointer-events:none;
+  animation:bob 5s ease-in-out infinite}
+.left .polaroid:nth-child(1){--r:-6deg;margin-left:6px}
+.left .polaroid:nth-child(2){--r:4deg;--t:3deg;margin-left:46px}
+.right .polaroid:nth-child(1){--r:5deg;--t:5deg;margin-left:auto;margin-top:50px;margin-right:30px}
+.right .polaroid:nth-child(2){--r:-4deg;margin-left:auto;margin-right:2px}
+
+/* ---------- buddy ---------- */
+.buddy{pointer-events:none;position:absolute;right:-58px;bottom:-96px;width:118px;z-index:4;animation:bob 4.5s ease-in-out infinite}
+.bubble{position:absolute;right:92px;top:-18px;background:#fff;color:var(--pink-d);border-radius:16px;
+  padding:3px 12px;font-size:23px;font-weight:700;white-space:nowrap;box-shadow:0 4px 10px rgba(194,51,110,.25)}
+.bubble::after{content:"";position:absolute;right:-6px;bottom:6px;border:7px solid transparent;border-left-color:#fff;border-right:0}
+
+/* ---------- tulip garden ---------- */
+#garden{position:fixed;left:0;right:0;bottom:0;height:calc(115px + env(safe-area-inset-bottom,0px));z-index:1;pointer-events:none;
+  display:flex;justify-content:space-around;align-items:flex-end;padding:0 3vw env(safe-area-inset-bottom,0px);box-sizing:border-box}
+#garden::after{content:"";position:absolute;left:0;right:0;bottom:0;height:26px;
+  background:linear-gradient(transparent,rgba(123,209,138,.55))}
+.tulip{transform-origin:50% 100%;animation:sway 4.5s ease-in-out infinite;flex:none}
+@keyframes sway{0%,100%{transform:rotate(-3.5deg)}50%{transform:rotate(3.5deg)}}
+
+/* ---------- edit mode (only at  page.html#edit) ---------- */
+#bar{display:none}
+.editing #bar{display:flex;position:fixed;top:0;left:0;right:0;z-index:20;gap:12px;align-items:center;justify-content:center;
+  background:#fff;color:var(--pink-d);padding:8px;padding-top:calc(8px + env(safe-area-inset-top,0px));font:700 20px 'Gaegu',cursive;box-shadow:0 3px 10px rgba(0,0,0,.15)}
+#bar button{font:inherit;background:var(--pink);color:#fff;border:0;border-radius:999px;padding:2px 14px;cursor:pointer}
+.editing [data-edit]{cursor:text;border-radius:4px;-webkit-user-select:text;user-select:text}
+.editing [data-edit]:hover,.editing [data-edit]:focus{background:rgba(255,143,184,.18)}
+
+/* ---------- phones ---------- */
+@media(max-width:860px){
+  .stage{grid-template-columns:1fr 1fr;gap:34px 14px;padding-bottom:210px}
+  .note-wrap{grid-column:1/-1;order:-1;margin:0 10px}
+  .col{display:contents}
+  .polaroid{margin:0 auto!important;width:min(100%,185px)}
+  .note{font-size:25px;padding:30px 20px 24px 50px}
+  .note p{font-size:25px}.note h1{font-size:40px}
+  .buddy{right:-10px;bottom:-104px;width:100px}
+  .moon{width:40px;height:40px;box-shadow:-9px 6px 0 0 #fff4b8}
+  .planet{width:52px;height:52px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+
+<!-- shared drawings -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="tulip" viewBox="0 0 60 120">
+    <path d="M30 118C30 92 30 70 30 50" stroke="#6bbf7a" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M30 112C10 102 7 82 14 66C26 76 30 92 30 112Z" fill="#7bd18a"/>
+    <path d="M30 100C50 92 54 74 48 60C36 70 31 84 30 100Z" fill="#8fdb9c"/>
+    <path d="M30 54C14 52 7 36 10 16C20 20 28 34 30 54Z" fill="#ff7fae"/>
+    <path d="M30 54C46 52 53 36 50 16C40 20 32 34 30 54Z" fill="#ff6a9e"/>
+    <path d="M30 56C19 42 19 18 30 4C41 18 41 42 30 56Z" fill="#ffa6c6"/>
+  </symbol>
+</defs></svg>
+
+<div id="sky"><div class="moon"></div><div class="planet"></div></div>
+
+<div id="bar">✏️ editing mode — click any text to change it
+  <button id="reset" type="button">reset</button></div>
+
+<main class="stage">
+
+  <!-- LEFT: photo1 + photo3 -->
+  <div class="col left">
+    <figure class="polaroid">
+      <div class="frame" data-name="images/photo1.jpg or .heic"><img alt="Photo 1" data-base="images/photo1"></div>
+      <figcaption class="cap" data-edit="cap1">ma babyyyy ✦</figcaption>
+      <span class="sticker" style="top:-20px;right:-16px">⭐</span>
+    </figure>
+    <figure class="polaroid">
+      <div class="frame" data-name="images/photo3.jpg or .heic"><img alt="Photo 3" data-base="images/photo3"></div>
+      <figcaption class="cap" data-edit="cap3">this close🤏</figcaption>
+      <span class="sticker" style="bottom:22px;left:-22px">🍌</span>
+    </figure>
+  </div>
+
+  <!-- CENTER: the note -->
+  <div class="note-wrap">
+    <article class="note">
+      <h1 data-edit="title">Bello ma pwetty pink tulip</h1>
+   
+      <p data-edit="p2">I haven't seen your pwetty face in 6 days :[</p>
+      <p data-edit="p3">I miss you so so so so much, I love you so so so so much :[</p>
+      <p data-edit="p4">Can I like just? can I pweese? :3</p>
+      <p data-edit="p5">The year is coming to an end, but honestly, me feel like meeting you this year is the best thing that has happened throughout all ma lifeeeeeeeeeeeeeeeeeeeeeeee omdssss. </p>
+      <div class="sign" data-edit="sign">imy baby -domi</div>
+    </article>
+
+    <!-- little goggle-eyed buddy in a space helmet, holding a tulip -->
+    <div class="buddy">
+      <div class="bubble" data-edit="bubble">bello! 🍌</div>
+      <svg viewBox="0 0 130 170" aria-hidden="true">
+        <ellipse cx="30" cy="100" rx="7" ry="12" fill="#ffd93d" transform="rotate(25 30 100)"/>
+        <rect x="36" y="30" width="58" height="104" rx="29" fill="#ffd93d"/>
+        <path d="M36 104H94V105A29 29 0 0 1 36 105Z" fill="#4a7fd1"/>
+        <rect x="36" y="98" width="58" height="10" fill="#4a7fd1"/>
+        <rect x="40" y="86" width="7" height="16" rx="2" fill="#4a7fd1"/><rect x="83" y="86" width="7" height="16" rx="2" fill="#4a7fd1"/>
+        <rect x="55" y="112" width="20" height="11" rx="4" fill="#3a67b0"/>
+        <rect x="36" y="52" width="58" height="9" fill="#555"/>
+        <circle cx="65" cy="56" r="16" fill="#bdbdbd"/><circle cx="65" cy="56" r="12" fill="#fff"/>
+        <circle cx="66" cy="57" r="6" fill="#7a4b24"/><circle cx="66" cy="57" r="2.6" fill="#111"/><circle cx="68" cy="55" r="1.4" fill="#fff"/>
+        <circle cx="47" cy="78" r="4.5" fill="#ff9cc4" opacity=".65"/><circle cx="83" cy="78" r="4.5" fill="#ff9cc4" opacity=".65"/>
+        <path d="M55 84Q65 94 75 84" stroke="#7a4b24" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+        <path d="M61 30q-4-10-9-12M65 30q0-11 0-14M69 30q4-10 9-12" stroke="#333" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+        <ellipse cx="97" cy="96" rx="7" ry="11" fill="#ffd93d" transform="rotate(-20 97 96)"/>
+        <use href="#tulip" x="94" y="52" width="24" height="48"/>
+        <circle cx="65" cy="66" r="56" fill="rgba(255,255,255,.18)" stroke="rgba(255,255,255,.9)" stroke-width="3"/>
+        <path d="M30 40A44 44 0 0 1 52 20" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".85"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- RIGHT: photo2 + photo4 -->
+  <div class="col right">
+    <figure class="polaroid">
+      <div class="frame" data-name="images/photo2.jpg or .heic"><img alt="Photo 2" data-base="images/photo2"></div>
+      <figcaption class="cap" data-edit="cap2">USSS!!!!!!! 💕</figcaption>
+      <span class="sticker" style="top:-26px;left:-18px">🌷</span>
+    </figure>
+    <figure class="polaroid">
+      <div class="frame" data-name="images/photo4.jpg or .heic"><img alt="Photo 4" data-base="images/photo4"></div>
+      <figcaption class="cap" data-edit="cap4">walking diva home :]</figcaption>
+      <span class="sticker" style="bottom:20px;right:-20px">🌙</span>
+    </figure>
+  </div>
+
+</main>
+
+<div id="garden"></div>
+
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)};
+  var sky=$('#sky');
+
+  // twinkling stars
+  for(var i=0;i<70;i++){
+    var s=document.createElement('span');s.className='star';
+    s.textContent=Math.random()<.3?'✦':'•';
+    s.style.cssText='left:'+Math.random()*100+'%;top:'+Math.random()*100+'%;font-size:'+(6+Math.random()*12)+'px;animation-delay:'+Math.random()*4+'s;animation-duration:'+(2+Math.random()*3)+'s';
+    sky.appendChild(s);
+  }
+  // drifting petals
+  for(var j=0;j<9;j++){
+    var p=document.createElement('i');p.className='petal';
+    var w=10+Math.random()*9;
+    p.style.cssText='left:'+Math.random()*100+'%;width:'+w+'px;height:'+w*1.3+'px;animation-delay:'+(-Math.random()*20)+'s;animation-duration:'+(15+Math.random()*10)+'s';
+    sky.appendChild(p);
+  }
+  // swaying tulip garden
+  var g=$('#garden');
+  function plant(){
+  var n=innerWidth<=860?5:8,html='';
+  for(var k=0;k<n;k++){
+    var h=55+Math.random()*45;
+    html+='<svg class="tulip" viewBox="0 0 60 120" width="'+(h/2)+'" height="'+h+'" style="animation-delay:'+(-Math.random()*4)+'s;animation-duration:'+(3.8+Math.random()*2)+'s"><use href="#tulip"/></svg>';
+  }
+  g.innerHTML=html;
+  }
+  plant();
+  var lastW=innerWidth,rt;
+  window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){if(Math.abs(innerWidth-lastW)>120){lastW=innerWidth;plant()}},250)});
+
+  // photo loader: finds photoN with any common extension (jpg, png, webp, heic...).
+  // Safari shows HEIC natively; other browsers get an automatic in-page conversion.
+  var EXTS=['jpg','jpeg','png','webp','heic','heif','HEIC','HEIF','JPG','JPEG','PNG'];
+  var heicLib=null;
+  function loadHeicLib(){
+    if(window.heic2any)return Promise.resolve();
+    if(!heicLib)heicLib=new Promise(function(res,rej){
+      var sc=document.createElement('script');
+      sc.src='https://cdnjs.cloudflare.com/ajax/libs/heic2any/0.0.4/heic2any.min.js';
+      sc.onload=res;sc.onerror=rej;document.head.appendChild(sc);
+    });
+    return heicLib;
+  }
+  function convertHeic(url){
+    return fetch(url).then(function(r){
+      if(!r.ok)throw new Error('missing');
+      return r.blob();
+    }).then(function(blob){
+      return loadHeicLib().then(function(){
+        return window.heic2any({blob:blob,toType:'image/jpeg',quality:.85});
+      });
+    }).then(function(out){
+      return URL.createObjectURL(Array.isArray(out)?out[0]:out);
+    });
+  }
+  document.querySelectorAll('.frame img').forEach(function(img){
+    var failMsg='';
+    function mark(){
+      img.parentElement.classList.add('empty');
+      if(failMsg)img.parentElement.dataset.name=failMsg;
+    }
+    function attempt(i){
+      if(i>=EXTS.length){mark();return}
+      var ext=EXTS[i],url=img.dataset.base+'.'+ext,probe=new Image();
+      probe.onload=function(){img.src=url};
+      probe.onerror=function(){
+        if(/^hei[cf]$/i.test(ext)){
+          convertHeic(url).then(function(u){img.src=u}).catch(function(e){
+            if(!e||e.message!=='missing'){
+              failMsg='couldn’t open the HEIC here — tap to pick it, or use a .jpg';
+              console.warn('HEIC problem with '+url,e);
+            }
+            attempt(i+1);
+          });
+        }else attempt(i+1);
+      };
+      probe.src=url;
+    }
+    attempt(0);
+  });
+
+  // tap an empty photo slot to pick the picture from the device (jpg, png, heic...)
+  var picker=document.createElement('input');
+  picker.type='file';picker.accept='image/*,.heic,.heif';picker.style.display='none';
+  document.body.appendChild(picker);
+  var target=null;
+  document.querySelectorAll('.frame').forEach(function(fr){
+    fr.addEventListener('click',function(){
+      if(fr.classList.contains('empty')){target=fr;picker.value='';picker.click()}
+    });
+  });
+  picker.addEventListener('change',function(){
+    var f=picker.files[0];if(!f||!target)return;
+    var fr=target,img=fr.querySelector('img');
+    var isHeic=/\.hei[cf]$/i.test(f.name)||/hei[cf]/i.test(f.type);
+    var job=isHeic
+      ? loadHeicLib().then(function(){return window.heic2any({blob:f,toType:'image/jpeg',quality:.85})})
+          .then(function(o){return URL.createObjectURL(Array.isArray(o)?o[0]:o)})
+      : Promise.resolve(URL.createObjectURL(f));
+    job.then(function(u){img.src=u;fr.classList.remove('empty')})
+       .catch(function(e){console.warn(e);fr.dataset.name='that photo wouldn’t open — try a .jpg'});
+  });
+
+  // edit mode: open the page with #edit on the end
+  var KEY='pink-note-edits-v1',saved={};
+  try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+  var els=[].slice.call(document.querySelectorAll('[data-edit]'));
+  els.forEach(function(el){if(saved[el.dataset.edit]!=null)el.textContent=saved[el.dataset.edit]});
+  if(location.hash==='#edit'){
+    document.body.classList.add('editing');
+    els.forEach(function(el){
+      el.contentEditable='true';
+      el.addEventListener('input',function(){
+        saved[el.dataset.edit]=el.innerText;
+        try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}
+      });
+      el.addEventListener('paste',function(e){
+        e.preventDefault();
+        document.execCommand('insertText',false,(e.clipboardData||window.clipboardData).getData('text'));
+      });
+    });
+    $('#reset').onclick=function(){try{localStorage.removeItem(KEY)}catch(e){}location.reload()};
+  }
+  window.addEventListener('hashchange',function(){location.reload()});
+})();
+</script>
+</body>
+</html>
